@@ -42,12 +42,12 @@ class DeploymentSettingsTests(TestCase):
 
     def test_collected_static_is_served_with_debug_disabled(self):
         with tempfile.TemporaryDirectory() as directory:
-            Path(directory, "app4-test.css").write_text("body{}", encoding="utf-8")
+            Path(directory, "app2-test.css").write_text("body{}", encoding="utf-8")
             script = """
 import django
 from django.test import Client
 django.setup()
-response = Client().get('/static/app4-test.css')
+response = Client().get('/static/app2-test.css')
 assert response.status_code == 200
 assert b''.join(response.streaming_content) == b'body{}'
 """

@@ -216,25 +216,25 @@ docker compose -f deploy/docker-compose.yml up --build -d
    sudo certbot --nginx -d omninotary.yourdomain.com
    ```
 
-### Ubuntu app4 assessment deployment (ports 8004/9004)
+### Ubuntu app2 assessment deployment (ports 8002/9002)
 
-The `omninotary-app4` branch contains a locally built frontend. Clone it to a
+The `omninotary-app2` branch contains a locally built frontend. Clone it to a
 separate directory, then run:
 
 ```bash
-sudo git clone --branch omninotary-app4 https://github.com/AbdulahiHassan22/omni_notary.git /opt/app4
-cd /opt/app4
-APP4_HOST=13.61.23.180 bash deploy.sh
+sudo git clone --branch omninotary-app2 https://github.com/AbdulahiHassan22/omni_notary.git /opt/app2
+cd /opt/app2
+APP2_HOST=13.61.23.180 bash deploy.sh
 ```
 
-The script uses `db4`, `app4.service`, `/var/www/app4`, and Nginx port 8004;
-it does not configure app1. It refuses to overwrite unmanaged app4 files or an
-existing unmanaged `db4`. If PostgreSQL role `appuser` already exists, provide
-its existing password interactively or via `APP4_DB_PASSWORD`; its password is
-never reset. On reruns the root-owned, mode-600 `/opt/app4/.env` retains the
+The script uses `db2`, `app2.service`, `/var/www/app2`, and Nginx port 8002;
+it does not configure app1. It refuses to overwrite unmanaged app2 files or an
+existing unmanaged `db2`. If PostgreSQL role `appuser` already exists, provide
+its existing password interactively or via `APP2_DB_PASSWORD`; its password is
+never reset. On reruns the root-owned, mode-600 `/opt/app2/.env` retains the
 generated credentials. Existing `/swapfile` files are left untouched.
 
-Open `http://13.61.23.180:8004/` after allowing TCP port 8004 in the EC2
+Open `http://13.61.23.180:8002/` after allowing TCP port 8002 in the EC2
 security group and host firewall. This is **unencrypted HTTP**; passwords,
 tokens and other data can be intercepted. Admin cookies are deliberately
 non-secure for this HTTP-only assessment. Use HTTPS and secure cookies before
@@ -243,7 +243,7 @@ client or legal data.
 
 The seed command creates a superuser with a publicly known password and is
 therefore skipped by default. To explicitly seed a disposable, isolated demo,
-run `APP4_HOST=13.61.23.180 APP4_SEED_DEMO=1 bash deploy.sh`; never expose
+run `APP2_HOST=13.61.23.180 APP2_SEED_DEMO=1 bash deploy.sh`; never expose
 those demo accounts publicly. Uploaded documents remain behind authenticated
 API endpoints, not publicly served from `/media/`.
 
