@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --omni-navy: #0f172a;
+  --omni-slate: #1e293b;
+  --omni-slate-soft: #334155;
+  --omni-blue: #2563eb;
+  --omni-blue-hover: #1d4ed8;
+  --omni-cyan: #06b6d4;
+  --omni-surface: #ffffff;
+  --omni-bg: #f8fafc;
+  --omni-border: #e2e8f0;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--omni-bg);
+    color: #0f172a;
+  }
+
+  * {
+    border-color: var(--omni-border);
+  }
+}
+
+@layer components {
+  .omni-card {
+    @apply bg-white border border-slate-200 rounded-xl shadow-card;
+  }
+
+  .omni-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-omni-blue px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-omni-blue-hover focus:outline-none focus:ring-2 focus:ring-omni-blue/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .omni-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .omni-btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-omni-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-omni-slate focus:outline-none focus:ring-2 focus:ring-omni-navy/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .omni-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .omni-input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-omni-blue focus:outline-none focus:ring-2 focus:ring-omni-blue/20;
+  }
+
+  .omni-label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=Gunicorn WSGI Server for OmniNotary & Legal Services
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/omninotary/backend
+EnvironmentFile=/var/www/omninotary/.env
+ExecStart=/var/www/omninotary/backend/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 120 \
+    --access-logfile /var/log/omninotary/access.log \
+    --error-logfile /var/log/omninotary/error.log \
+    config.wsgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
